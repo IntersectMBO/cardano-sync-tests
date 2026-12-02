@@ -39,8 +39,8 @@ rm -f "$WORKDIR/junit.xml" "$WORKDIR/node_sync_results.json"
 PYTEST_EXIT=0
 pytest "$@" --junitxml "$WORKDIR/junit.xml" || PYTEST_EXIT=$?
 
-bash "$SCRIPTS_DIR/report_stats.sh" "$WORKDIR" "$PYTEST_EXIT" "$KIND" "$ENVIRONMENT" || :
+"$SCRIPTS_DIR/report_stats.sh" "$WORKDIR" "$PYTEST_EXIT" "$KIND" "$ENVIRONMENT" || :
 if [ "$KIND" = "node" ]; then
-  bash "$SCRIPTS_DIR/report_sync_results.sh" "$WORKDIR" || :
+  "$SCRIPTS_DIR/report_sync_results.sh" "$WORKDIR" || :
 fi
 exit "$PYTEST_EXIT"
